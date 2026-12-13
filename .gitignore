@@ -1,0 +1,17 @@
+.tools/
+backups/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+**/build/
+AGENTS_ISSUE.md
+*.bin
+*.elf
+*.map
+*.core
+.pytest_cache/

@@ -1,0 +1,29 @@
+[bridge]
+topics = [
+  "gcn.notices.icecube.gold_bronze_track_alerts",
+  "gcn.notices.icecube.lvk_nu_track_search",
+  "gcn.notices.chime.frb",
+  "gcn.notices.dsa110.frb",
+  "gcn.notices.einstein_probe.wxt.alert",
+  "gcn.notices.swift.bat.guano",
+  "igwn.gwalert",
+  "gcn.notices.maxi.gsc.known",
+  "gcn.notices.maxi.gsc.unknown",
+  "gcn.notices.superk.sn_alert",
+  "gcn.notices.snews2.coincidence",
+]
+udp_host = "255.255.255.255"
+udp_port = 45454
+
+[rarity]
+# 年間件数の下限。3以上で星4、15以上で星3、50以上で星2、150以上で星1。
+boundaries = [3, 15, 50, 150]
+
+[rarity.annual_rates]
+fermi_grb = 240
+swift_grb = 100
+gravitational_wave = 100
+icecube_bronze = 16
+icecube_gold = 10
+galactic_supernova = 0.02
+gravity_and_light = 0.02

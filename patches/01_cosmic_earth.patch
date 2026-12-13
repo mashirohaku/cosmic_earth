@@ -1,0 +1,38 @@
+diff --git a/main/CMakeLists.txt b/main/CMakeLists.txt
+index 33c472e..1835631 100644
+--- a/main/CMakeLists.txt
++++ b/main/CMakeLists.txt
+@@ -15,11 +15,13 @@ set(MY_INCS
+ idf_component_register(
+     SRCS 
+         "main.cpp"
++        "${CMAKE_CURRENT_LIST_DIR}/../../apps/cosmic_earth/app_cosmic_earth.cpp"
+         ${MY_SRCS}
+     INCLUDE_DIRS 
+         ${MY_INCS}
+     EMBED_FILES
+         "assets/sfx/boot_sfx.bin"
++        "${CMAKE_CURRENT_LIST_DIR}/../../apps/cosmic_earth/assets/earth_eox_2025.jpg"
+     EMBED_TXTFILES
+         "hal/utils/config_ap/assets/badge_config_ap.html"
+ )
+diff --git a/main/main.cpp b/main/main.cpp
+index f589814..128f19f 100644
+--- a/main/main.cpp
++++ b/main/main.cpp
+@@ -8,6 +8,7 @@
+ #include <apps/apps.h>
+ #include <hal/hal.h>
+ #include <sdkconfig.h>
++#include "../../apps/cosmic_earth/app_cosmic_earth.h"
+ 
+ using namespace mooncake;
+ 
+@@ -36,6 +37,7 @@ extern "C" void app_main(void)
+     GetMooncake().installApp(std::make_unique<AppLuckyWheel>());
+     GetMooncake().installApp(std::make_unique<AppSetup>());
+     GetMooncake().installApp(std::make_unique<AppFluidBox>());
++    GetMooncake().installApp(std::make_unique<AppCosmicEarth>());
+ 
+     // Main loop
+     while (1) {

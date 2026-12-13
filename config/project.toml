@@ -1,0 +1,5 @@
+[project]
+name = "M5Stopwatch"
+target = "esp32s3"
+esp_idf_version = "v5.5.5"
+upstream_commit = "1eac41431de49ca72fc288d16c4fdd44adf67339"
